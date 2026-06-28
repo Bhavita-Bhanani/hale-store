@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account Details — HALE</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .acc-layout{ display:grid; grid-template-columns: 240px 1fr; gap: var(--sp-8); }
+  .acc-nav a{ display:flex; align-items:center; gap:10px; padding: 11px 14px; border-radius: var(--radius-sm); font-size:14px; color: var(--ink-soft); margin-bottom:2px; }
+  .acc-nav a.active{ background: var(--ink); color:#fff; font-weight:600; }
+  .acc-nav a:hover:not(.active){ background: var(--bg-warm); }
+  .avatar-lg{ width:72px; height:72px; border-radius:50%; background: var(--pine-tint); color:var(--pine); display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:700; }
+  .toggle-row{ display:flex; justify-content:space-between; align-items:center; padding: var(--sp-4) 0; border-bottom:1px solid var(--line); }
+  .switch{ position:relative; width:42px; height:24px; }
+  .switch input{ opacity:0; width:0; height:0; }
+  .slider{ position:absolute; inset:0; background: var(--line); border-radius:24px; transition:.2s; cursor:pointer; }
+  .slider::before{ content:''; position:absolute; width:18px; height:18px; left:3px; top:3px; background:#fff; border-radius:50%; transition:.2s; }
+  .switch input:checked + .slider{ background: var(--pine); }
+  .switch input:checked + .slider::before{ transform: translateX(18px); }
+  @media (max-width: 880px){ .acc-layout{ grid-template-columns: 1fr; } .acc-nav{ display:flex; overflow-x:auto; gap:4px; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a href="index.html" class="logo">HALE<span>.</span></a>
+    <nav class="nav-links"><a href="shop.html">Shop</a><a href="about.html">Our Story</a><a href="contact.html">Contact</a></nav>
+    <div class="nav-actions"><button class="icon-btn" aria-label="Open bag"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></button></div>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top: var(--sp-6); padding-bottom: var(--sp-9);">
+  <div class="acc-layout">
+    <aside class="acc-nav">
+      <a href="profile.html" class="active">Account details</a>
+      <a href="orders.html">Orders</a>
+      <a href="wishlist.html">Wishlist</a>
+      <a href="#">Addresses</a>
+      <a href="#">Payment methods</a>
+      <a href="#">Notifications</a>
+      <a href="login.html">Sign out</a>
+    </aside>
+
+    <div>
+      <h1 class="h2">Account details</h1>
+
+      <div class="card mt-6">
+        <div class="flex gap-4" style="align-items:center;">
+          <div class="avatar-lg">B</div>
+          <div>
+            <p style="font-weight:600;">Bhavita Bhanani</p>
+            <p class="muted" style="font-size:13.5px;">Member since June 2026 · Tier: Considered</p>
+          </div>
+          <button class="btn btn-outline btn-sm" style="margin-left:auto;">Change photo</button>
+        </div>
+      </div>
+
+      <div class="card mt-5">
+        <h3 class="h3">Personal information</h3>
+        <div class="field-row mt-4">
+          <div class="field"><label>First name</label><input type="text" value="Bhavita"></div>
+          <div class="field"><label>Last name</label><input type="text" value="Bhanani"></div>
+        </div>
+        <div class="field"><label>Email</label><input type="email" value="bhavita@email.com"></div>
+        <div class="field"><label>Phone</label><input type="tel" placeholder="+92"></div>
+        <button class="btn btn-primary">Save changes</button>
+      </div>
+
+      <div class="card mt-5">
+        <h3 class="h3">Password</h3>
+        <div class="field mt-4"><label>Current password</label><input type="password" placeholder="••••••••"></div>
+        <div class="field-row">
+          <div class="field"><label>New password</label><input type="password"></div>
+          <div class="field"><label>Confirm new password</label><input type="password"></div>
+        </div>
+        <button class="btn btn-outline">Update password</button>
+      </div>
+
+      <div class="card mt-5">
+        <h3 class="h3">Notification preferences</h3>
+        <div class="toggle-row mt-2">
+          <div><p style="font-size:14px; font-weight:600;">Order updates</p><p class="muted" style="font-size:12.5px;">Shipping and delivery notifications</p></div>
+          <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+        </div>
+        <div class="toggle-row">
+          <div><p style="font-size:14px; font-weight:600;">New arrivals</p><p class="muted" style="font-size:12.5px;">Be first to see new pieces</p></div>
+          <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+        </div>
+        <div class="toggle-row" style="border-bottom:none;">
+          <div><p style="font-size:14px; font-weight:600;">Offers &amp; promotions</p><p class="muted" style="font-size:12.5px;">Occasional discounts and sale alerts</p></div>
+          <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+        </div>
+      </div>
+
+      <div class="card mt-5" style="border-color: var(--error-tint);">
+        <h3 class="h3" style="color: var(--error);">Delete account</h3>
+        <p class="muted mt-2" style="font-size:13.5px;">This permanently removes your order history, saved addresses and wishlist.</p>
+        <button class="btn btn-outline mt-4" style="border-color: var(--error); color: var(--error);">Delete my account</button>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

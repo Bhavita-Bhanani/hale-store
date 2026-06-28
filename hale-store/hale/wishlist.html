@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wishlist — HALE</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .acc-layout{ display:grid; grid-template-columns: 240px 1fr; gap: var(--sp-8); }
+  .acc-nav a{ display:flex; align-items:center; gap:10px; padding: 11px 14px; border-radius: var(--radius-sm); font-size:14px; color: var(--ink-soft); margin-bottom:2px; }
+  .acc-nav a.active{ background: var(--ink); color:#fff; font-weight:600; }
+  .acc-nav a:hover:not(.active){ background: var(--bg-warm); }
+  .wish-remove{ position:absolute; top:10px; right:10px; background:rgba(255,255,255,0.85); }
+  @media (max-width: 880px){ .acc-layout{ grid-template-columns: 1fr; } .acc-nav{ display:flex; overflow-x:auto; gap:4px; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a href="index.html" class="logo">HALE<span>.</span></a>
+    <nav class="nav-links"><a href="shop.html">Shop</a><a href="about.html">Our Story</a><a href="contact.html">Contact</a></nav>
+    <div class="nav-actions"><button class="icon-btn" aria-label="Open bag"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></button></div>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top: var(--sp-6); padding-bottom: var(--sp-9);">
+  <div class="acc-layout">
+    <aside class="acc-nav">
+      <a href="profile.html">Account details</a>
+      <a href="orders.html">Orders</a>
+      <a href="wishlist.html" class="active">Wishlist</a>
+      <a href="#">Addresses</a>
+      <a href="#">Payment methods</a>
+      <a href="#">Notifications</a>
+      <a href="login.html">Sign out</a>
+    </aside>
+
+    <div>
+      <h1 class="h2">Your wishlist</h1>
+      <p class="muted mt-2">4 saved pieces</p>
+
+      <div class="grid grid-3 mt-6">
+        <div class="product-card" style="position:relative;">
+          <button class="icon-btn wish-remove" aria-label="Remove from wishlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+          <a href="product.html"><div class="object"><img src="https://images.unsplash.com/photo-1573676386604-78f8ed228e2b?w=400&q=80&auto=format&fit=crop" alt="Solis Table Lamp" loading="lazy"></div></a>
+          <p class="p-name mt-2">Solis Table Lamp</p><p class="p-price"><span class="was">$210</span>$168</p>
+          <button class="btn btn-outline btn-sm btn-block mt-3" data-add-to-bag>Move to bag</button>
+        </div>
+        <div class="product-card" style="position:relative;">
+          <button class="icon-btn wish-remove" aria-label="Remove from wishlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+          <a href="product.html"><div class="object"><img src="https://images.unsplash.com/photo-1548536207-7b32566ca27d?w=400&q=80&auto=format&fit=crop" alt="Marl Wool Throw" loading="lazy"></div></a>
+          <p class="p-name mt-2">Marl Wool Throw</p><p class="p-price">$142</p>
+          <button class="btn btn-outline btn-sm btn-block mt-3" data-add-to-bag>Move to bag</button>
+        </div>
+        <div class="product-card" style="position:relative;">
+          <button class="icon-btn wish-remove" aria-label="Remove from wishlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+          <a href="product.html"><div class="object"><img src="https://images.unsplash.com/photo-1549315393-aeac60e09d29?w=400&q=80&auto=format&fit=crop" alt="Mira Walnut Box" loading="lazy"></div></a>
+          <p class="p-name mt-2">Mira Walnut Box</p><p class="p-price">$96</p>
+          <button class="btn btn-outline btn-sm btn-block mt-3" data-add-to-bag>Move to bag</button>
+        </div>
+        <div class="product-card" style="position:relative;">
+          <button class="icon-btn wish-remove" aria-label="Remove from wishlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+          <a href="product.html"><div class="object"><img src="https://images.unsplash.com/photo-1585706225595-096acd929453?w=400&q=80&auto=format&fit=crop" alt="Otto Glass Carafe" loading="lazy"></div></a>
+          <p class="p-name mt-2">Otto Glass Carafe</p><p class="p-price">$58</p>
+          <button class="btn btn-outline btn-sm btn-block mt-3" data-add-to-bag>Move to bag</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast">Added to your bag</div>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

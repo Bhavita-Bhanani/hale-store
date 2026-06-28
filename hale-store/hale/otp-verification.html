@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verify Your Email — HALE</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .otp-row{ display:flex; gap:10px; justify-content:center; margin: var(--sp-6) 0; }
+  .otp-row input{ width:48px; height:56px; text-align:center; font-size:22px; border:1px solid var(--line); border-radius: var(--radius-sm); }
+  .otp-row input:focus{ border-color: var(--ink); outline:none; }
+</style>
+</head>
+<body style="min-height:100vh; display:flex; align-items:center; justify-content:center; padding: var(--sp-6);">
+  <div class="text-center" style="width:100%; max-width:420px;">
+    <div class="confirm-icon" style="width:64px;height:64px;background:var(--pine-tint);color:var(--pine);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto;">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M22 6 12 13 2 6"/></svg>
+    </div>
+    <h1 class="h2 mt-5">Verify your email</h1>
+    <p class="muted mt-2">We sent a 6-digit code to <strong>you@email.com</strong>. Enter it below to finish creating your account.</p>
+    <form onsubmit="event.preventDefault(); window.location.href='index.html';">
+      <div class="otp-row">
+        <input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric">
+        <input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric">
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Verify and continue</button>
+    </form>
+    <p class="muted mt-4" style="font-size:13.5px;">Didn't get a code? <a href="#" style="color:var(--pine); font-weight:600;">Resend</a></p>
+  </div>
+<script>
+  document.querySelectorAll('.otp-row input').forEach((el,i,arr)=>{
+    el.addEventListener('input', ()=>{ if(el.value && arr[i+1]) arr[i+1].focus(); });
+  });
+</script>
+</body>
+</html>

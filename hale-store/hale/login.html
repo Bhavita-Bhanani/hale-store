@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In — HALE</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .auth-screen{ min-height:100vh; display:grid; grid-template-columns: 1fr 1fr; }
+  .auth-art{ background: var(--ink); display:flex; align-items:center; justify-content:center; position:relative; }
+  .auth-form-col{ display:flex; align-items:center; justify-content:center; padding: var(--sp-6); }
+  .auth-box{ width:100%; max-width:380px; }
+  .pass-row{ position:relative; }
+  .pass-row button{ position:absolute; right:12px; top:13px; background:none; border:none; font-size:12.5px; font-weight:600; color:var(--pine); }
+  .or-divider{ display:flex; align-items:center; gap:12px; color:var(--muted); font-size:12.5px; margin: var(--sp-5) 0; }
+  .or-divider::before, .or-divider::after{ content:''; flex:1; height:1px; background:var(--line); }
+  .social-btn{ display:flex; align-items:center; justify-content:center; gap:8px; border:1px solid var(--line); border-radius:var(--radius-sm); padding:11px; font-size:13.5px; font-weight:600; }
+  @media (max-width: 880px){ .auth-screen{ grid-template-columns:1fr; } .auth-art{ display:none; } }
+</style>
+</head>
+<body>
+<div class="auth-screen">
+  <div class="auth-art">
+    <div class="text-center" style="color:#fff; max-width:380px; padding: var(--sp-6);">
+      <p class="logo" style="color:#fff; font-size:2rem;">HALE<span style="color:var(--ochre);">.</span></p>
+      <p class="lede mt-4" style="color:rgba(244,238,227,0.7);">"Every object in your account tells a small story of taste — yours."</p>
+    </div>
+  </div>
+  <div class="auth-form-col">
+    <div class="auth-box">
+      <a href="index.html" class="muted" style="font-size:13px; display:inline-flex; align-items:center; gap:6px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Back to HALE</a>
+      <h1 class="h2 mt-5">Welcome back</h1>
+      <p class="muted mt-2">Sign in to track orders, manage your wishlist and check out faster.</p>
+
+      <form class="mt-6" onsubmit="event.preventDefault(); window.location.href='index.html';">
+        <div class="field"><label>Email</label><input type="email" required placeholder="you@email.com"></div>
+        <div class="field">
+          <div class="flex-between"><label>Password</label><a href="forgot-password.html" style="font-size:12.5px; color:var(--pine); font-weight:600;">Forgot?</a></div>
+          <div class="pass-row"><input type="password" id="login-pass" required placeholder="••••••••"><button type="button" data-show-pass="#login-pass">Show</button></div>
+        </div>
+        <label class="checkbox-row mt-2"><input type="checkbox"> Keep me signed in</label>
+        <button class="btn btn-primary btn-block mt-5" type="submit">Sign in</button>
+      </form>
+
+      <div class="or-divider">or continue with</div>
+      <div class="grid grid-2" style="gap:10px;">
+        <button class="social-btn">Google</button>
+        <button class="social-btn">Apple</button>
+      </div>
+
+      <p class="text-center mt-6" style="font-size:14px;">New to HALE? <a href="register.html" style="font-weight:600; color:var(--pine);">Create an account</a></p>
+    </div>
+  </div>
+</div>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
